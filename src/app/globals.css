@@ -1,0 +1,176 @@
+@import "tailwindcss";
+
+:root {
+  --paper: #f6efe7;
+  --paper-strong: #efe3d3;
+  --surface: rgba(246, 239, 231, 0.82);
+  --surface-dark: rgba(13, 16, 21, 0.88);
+  --sand: #e3d2bd;
+  --accent: #a44f2d;
+  --ink: #1d1815;
+  --ink-dark: #12161b;
+  --muted: #73655a;
+  --muted-dark: #bfb4aa;
+  --grid: rgba(89, 61, 45, 0.08);
+}
+
+.dark {
+  --paper: #e9dfd3;
+  --paper-strong: #1a1f27;
+  --surface: rgba(20, 24, 31, 0.82);
+  --sand: rgba(208, 185, 161, 0.12);
+  --accent: #e58b61;
+  --ink: #f3eadf;
+  --muted: #baa99b;
+  --grid: rgba(229, 215, 204, 0.08);
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  min-height: 100vh;
+  background:
+    radial-gradient(circle at top left, rgba(164, 79, 45, 0.14), transparent 28%),
+    radial-gradient(circle at 80% 20%, rgba(106, 84, 57, 0.14), transparent 24%),
+    linear-gradient(180deg, #fbf5ee 0%, #f0e4d7 100%);
+  color: var(--ink);
+}
+
+.dark body {
+  background:
+    radial-gradient(circle at top left, rgba(229, 139, 97, 0.12), transparent 24%),
+    radial-gradient(circle at 80% 20%, rgba(133, 163, 192, 0.12), transparent 20%),
+    linear-gradient(180deg, #090d12 0%, #161b22 100%);
+  color: var(--paper);
+}
+
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  background-image:
+    linear-gradient(var(--grid) 1px, transparent 1px),
+    linear-gradient(90deg, var(--grid) 1px, transparent 1px);
+  background-size: 88px 88px;
+  mask-image: linear-gradient(180deg, rgba(0, 0, 0, 0.25), transparent 85%);
+}
+
+.font-serif {
+  font-family: var(--font-display), Georgia, serif;
+}
+
+.font-sans {
+  font-family: var(--font-body), "Segoe UI", sans-serif;
+}
+
+.button-primary,
+.button-secondary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  border-radius: 999px;
+  padding: 0.85rem 1.4rem;
+  font-size: 0.85rem;
+  text-transform: uppercase;
+  letter-spacing: 0.22em;
+  transition:
+    transform 180ms ease,
+    background-color 180ms ease,
+    color 180ms ease,
+    border-color 180ms ease;
+}
+
+.button-primary {
+  background: var(--ink);
+  color: var(--paper);
+}
+
+.button-primary:hover {
+  transform: translateY(-1px);
+}
+
+.dark .button-primary {
+  background: var(--paper);
+  color: var(--ink-dark);
+}
+
+.button-secondary {
+  border: 1px solid color-mix(in srgb, var(--ink) 12%, transparent);
+  background: rgba(255, 255, 255, 0.45);
+}
+
+.dark .button-secondary {
+  border-color: rgba(255, 255, 255, 0.12);
+  background: rgba(255, 255, 255, 0.04);
+}
+
+.nav-link {
+  text-transform: uppercase;
+  letter-spacing: 0.2em;
+  color: var(--muted);
+  transition: color 180ms ease;
+}
+
+.nav-link:hover {
+  color: var(--ink);
+}
+
+.dark .nav-link:hover {
+  color: var(--paper);
+}
+
+.field {
+  display: grid;
+  gap: 0.6rem;
+}
+
+.field span {
+  font-size: 0.72rem;
+  text-transform: uppercase;
+  letter-spacing: 0.26em;
+  color: var(--muted);
+}
+
+.field input,
+.field textarea,
+.field select {
+  width: 100%;
+  border-radius: 1.2rem;
+  border: 1px solid color-mix(in srgb, var(--ink) 12%, transparent);
+  background: rgba(255, 255, 255, 0.55);
+  padding: 0.95rem 1rem;
+  color: var(--ink);
+  outline: none;
+}
+
+.dark .field input,
+.dark .field textarea,
+.dark .field select {
+  border-color: rgba(255, 255, 255, 0.1);
+  background: rgba(255, 255, 255, 0.05);
+  color: var(--paper);
+}
+
+.field input:focus,
+.field textarea:focus,
+.field select:focus {
+  border-color: var(--accent);
+}
+
+.panel {
+  border-radius: 2rem;
+  border: 1px solid color-mix(in srgb, var(--ink) 12%, transparent);
+  background: rgba(255, 255, 255, 0.68);
+  padding: 1.5rem;
+  box-shadow: 0 24px 80px rgba(43, 31, 24, 0.08);
+}
+
+.dark .panel {
+  border-color: rgba(255, 255, 255, 0.1);
+  background: rgba(255, 255, 255, 0.04);
+  box-shadow: 0 24px 80px rgba(0, 0, 0, 0.28);
+}
